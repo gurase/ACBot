@@ -170,8 +170,10 @@ async def soup_messages():
 
 @tasks.loop(time=snowy_times)
 async def snowy_messages():
+    if datetime.datetime.now(pst).month == 12: #snowager is paused for all of december
+        return
     channel = bot.get_channel(channel_id)
-    
+
     embedding = discord.Embed(
     title="The Snowager is Asleep! 🐍❄️", 
     url="https://www.neopets.com/winter/snowager.phtml", 
